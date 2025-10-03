@@ -1,0 +1,23 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "worker1",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-10-03",
+	"observability": {
+		"enabled": true
+	},
+	"services": [
+		{
+			"binding": "worker2",
+			"service": "worker2",
+			"props": {
+				"var1": "value1",
+				"var2": "value2"
+			}
+		}
+	]
+}
